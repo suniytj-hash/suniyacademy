@@ -13,10 +13,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.webp">
+<link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&subset=cyrillic,cyrillic-ext&display=swap" rel="stylesheet">
 <style>
+html{scroll-behavior:smooth}
 :root{--bg:#000;--card:#111;--line:rgba(255,255,255,.1);--text:#fff;--muted:#b8b8b8;--gold:linear-gradient(135deg,#FFF1B8,#F5C542 50%,#C08A1A)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:Montserrat,sans-serif;line-height:1.5}
@@ -82,8 +83,8 @@ footer{padding:32px 0 100px;text-align:center;color:var(--muted);font-size:13px;
 .steps div{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700}
 .steps div::before{counter-increment:s;content:counter(s);flex:0 0 36px;height:36px;border-radius:50%;background:var(--gold);color:#000;font-weight:900;display:flex;align-items:center;justify-content:center}
 .fl{position:fixed;right:16px;bottom:88px;display:flex;flex-direction:column;gap:10px;z-index:5}
-.fl a{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-.fl svg{width:28px;height:28px;fill:#fff}
+.fl a{width:44px;height:44px;opacity:.9;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.fl svg{width:24px;height:24px;fill:#fff}
 .fl .t{background:#229ED9}.fl .w{background:#25D366}
 @media(min-width:600px){.fl{right:calc(50% - 330px)}}
 .btn{transition:transform .15s}.btn:active{transform:scale(.97)}
@@ -92,13 +93,13 @@ footer{padding:32px 0 100px;text-align:center;color:var(--muted);font-size:13px;
 <body>
 <div class="wrap">
   <header class="hero">
-    <img src="logo.webp" alt="SUNIY TJ">
+    <img src="logo-s.webp" alt="SUNIY TJ">
     <div class="tag">SUNIY TJ · AI ACADEMY</div>
     <h1>Бо телефон ва AI <span class="g">видео созед ва пул кор кунед</span></h1>
     <p>Бе камера ва студия. Касби навро аз сифр омӯзед — реклама, видео ва контент барои бизнесҳо созед ва фармоиш гиред.</p>
     <div class="hv"><video src="media/hero.mp4" poster="media/v11.jpg" autoplay muted loop playsinline></video><i>🎓 Кори шогирд</i></div>
     <div class="chips"><span>📚 20+ дарс</span><span>📱 бо телефон</span><span>🇹🇯 бо тоҷикӣ</span></div>
-    <a class="btn bot" href="#price">Сабти ном ба курс</a>
+    <a class="btn" href="#price">Нархҳо ва сабти ном</a>
   </header>
 
   <section>
@@ -120,6 +121,10 @@ footer{padding:32px 0 100px;text-align:center;color:var(--muted);font-size:13px;
       <div><strong class="g">236K</strong>обуначӣ дар Instagram</div>
       <div><strong class="g">15 млн+</strong>тамошои видеоҳо</div>
       <div><strong class="g">200+</strong>шогирд омӯхтанд</div>
+    </div>
+    <div class="stats" style="grid-template-columns:1fr 1fr;margin-top:8px">
+      <div><strong class="g">12 млн</strong>тамошо дар як видео</div>
+      <div><strong class="g">1,5 млн</strong>«Хусури ман» — комедия бо AI</div>
     </div>
   </section>
 
@@ -193,6 +198,7 @@ footer{padding:32px 0 100px;text-align:center;color:var(--muted);font-size:13px;
       <ul><li>Промптҳои тайёр</li><li>Маводҳои иловагӣ</li><li>Навсозиҳои ояндаи курс</li><li>Дастрасӣ ба гурӯҳи VIP</li></ul>
       <p class="sub">♾️ Дастрасии доимӣ · дастгирии шахсӣ аз ҷониби маъмур</p>
       <a class="btn bot" href="#">Харидан VIP</a>
+      <p class="sub" style="text-align:center;margin:10px 0 0">👑 Беҳтарин барои онҳое, ки мехоҳанд зуд фармоиш гиранд</p>
     </div>
     <p class="note">Пардохт бо корт — дар боти @suniytj_bot</p>
     <a class="btn ghost tg" href="#">Савол дорам — Telegram</a>
