@@ -128,7 +128,38 @@ body:has(dialog[open]){overflow:hidden}
  .dock .btn{font-size:13px}
 }
 @media(max-width:380px){.dock{padding-inline:6px;gap:6px}.contacts{gap:5px}.dock .btn{font-size:12px;padding:6px}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@keyframes gold-sweep{
+  0%,82%{transform:translateX(-110%) skewX(-18deg)}
+  100%{transform:translateX(450%) skewX(-18deg)}
+}
+@keyframes card-in{
+  from{opacity:.15;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .dock .btn{position:relative;overflow:hidden}
+  .dock .btn::after{
+    content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:30%;pointer-events:none;
+    background:linear-gradient(90deg,transparent,#fff8d866,transparent);
+    animation:gold-sweep 6s ease-in-out infinite
+  }
+  .btn,.contacts a{transition:transform .2s ease,filter .2s ease}
+  @media(hover:hover) and (pointer:fine){
+    .btn:hover,.contacts a:hover{transform:scale(1.025)}
+  }
+  .arrived{animation:card-in .42s ease-out}
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+    details::details-content{
+      interpolate-size:allow-keywords;height:0;overflow:hidden;opacity:0;
+      transition:height .26s ease,opacity .2s ease,content-visibility .26s allow-discrete
+    }
+    details[open]::details-content{height:auto;opacity:1}
+  }
+  @supports not ((interpolate-size:allow-keywords) and selector(details::details-content)){
+    details[open]>p,details[open]>ul{animation:card-in .24s ease-out}
+  }
+}
 </style>
 </head>
 <body>
@@ -249,6 +280,16 @@ const preview=document.querySelector('.stage video');
 const player=document.querySelector('dialog');
 const full=player.querySelector('video');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
+if(!motion.matches && 'IntersectionObserver' in window){
+  const reveal=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting) continue;
+      entry.target.classList.add('arrived');
+      reveal.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('.vc,.grid article,.rc,.plan').forEach(card=>reveal.observe(card));
+}
 function previewPlay(){
   if(!motion.matches && !player.open) preview.play().catch(()=>{});
 }
