@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png">
+<link rel="icon" href="logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&subset=cyrillic,cyrillic-ext&display=swap" rel="stylesheet">
 <style>
@@ -36,13 +36,25 @@ p,li{color:var(--muted)}
 .top,.social{justify-content:space-between;gap:12px}
 .top{height:80px;border-bottom:1px solid var(--line)}
 .brand{gap:12px;line-height:1.1;font-size:18px;font-weight:900;letter-spacing:.025em}
-.brand img{height:auto;border-radius:50%;width:46px;border:1px solid var(--gold)}
+.brand img{height:auto;border-radius:50%;width:46px;border:1px solid var(--gold);box-shadow:0 0 0 3px #ffd57512,0 0 18px #ffbf4638}
 .brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:.31em;margin-top:5px}
 nav{gap:28px}
 nav a,.btn,.dock a{text-decoration:none}
 nav a{font-size:14px;color:#eee}
 nav a:last-child{color:var(--gold)}
-.hero{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:3%;padding:60px 0 52px}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:3%;padding:60px 0 52px}
+.winter::before,.winter::after{content:"";position:absolute;inset:0 -4%;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle at 14% 21%,#fff9 1px,transparent 1.8px),
+ radial-gradient(circle at 76% 52%,#ffedc766 1.4px,transparent 2.3px),
+ radial-gradient(circle at 41% 83%,#fff7 .8px,transparent 1.5px);
+ background-size:214px 183px;mask-image:linear-gradient(transparent,#000 12%,#0008 70%,transparent)}
+.winter::after{background-size:157px 183px;opacity:.55}
+.winter .label::before,.winter .label::after{content:"❄︎";margin:0 .5em;color:#fff2ce}
+@media(prefers-reduced-motion:no-preference){
+ .winter::before{animation:snowfall 12s linear infinite}
+ .winter::after{animation:snowfall 19s -6s linear infinite}
+ @keyframes snowfall{50%{background-position:12px 91.5px}100%{background-position:0 183px}}
+}
 .label{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:16px}
 .hero p{font-size:18px;margin:20px 0 26px;max-width:49ch}
 .btn{justify-content:center;gap:12px;background:linear-gradient(115deg,#ffe4a1,#ffc251);border-radius:13px;min-height:54px;padding:12px 21px;color:#171003;font-weight:800;line-height:1.3;text-align:center}
@@ -168,7 +180,7 @@ body:has(dialog[open]){overflow:hidden}
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="brand"><img src="logo-s.webp" width="46" height="46" alt=""><span>SUNIY TJ<small>ACADEMY</small></span></div>
+  <div class="brand"><img src="logo.webp" width="46" height="46" alt=""><span>SUNIY TJ<small>ACADEMY</small></span></div>
   <nav><a href="#work">Корҳои шогирдон</a><a href="#price">Нархҳо</a><a href="https://t.me/suniy_tj">Савол дорам ↗</a></nav>
 </header>
 <main>
@@ -283,6 +295,7 @@ const preview=document.querySelector('.stage video');
 const player=document.querySelector('dialog');
 const full=player.querySelector('video');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
+if(Date.now()<Date.parse('2027-02-01T00:00:00+05:00')) document.querySelector('.hero').classList.add('winter');
 if(!motion.matches && 'IntersectionObserver' in window){
   const reveal=new IntersectionObserver(entries=>{
     for(const entry of entries){
