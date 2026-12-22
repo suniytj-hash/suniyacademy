@@ -2,6 +2,26 @@
 <html lang="tg">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YS7B35G6NR"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-YS7B35G6NR',{allow_google_signals:false,allow_ad_personalization_signals:false});
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href]');
+  if(!link)return;
+  let action;
+  if(link.hostname==='wa.me')action='whatsapp_click';
+  if(link.hostname==='t.me'){
+    const plan=new URLSearchParams(link.search).get('start');
+    action=link.pathname==='/suniytj_bot'
+      ? (plan==='standard'||plan==='vip'?plan+'_click':'telegram_bot_click')
+      : 'telegram_contact_click';
+  }
+  if(action)gtag('event',action);
+});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Курси AI бо забони тоҷикӣ | SUNIY TJ ACADEMY</title>
 <meta name="description" content="Курси AI бо забони тоҷикӣ: бо телефон сохтани видео ва рекламаро аз сифр омӯзед. Аз 199 сомонӣ.">
@@ -283,7 +303,8 @@ body:has(dialog[open]){overflow:hidden}
   <div class="social"><strong>Саволи дигар доред?</strong><a href="https://t.me/suniy_tj">Telegram ↗</a><a href="https://wa.me/992000004117">WhatsApp ↗</a></div>
 </section>
 </main>
-<footer>© 2025–2026 SUNIY TJ ACADEMY. Ҳамаи ҳуқуқҳо ҳифз шудаанд.</footer>
+<footer>© 2025–2026 SUNIY TJ ACADEMY. Ҳамаи ҳуқуқҳо ҳифз шудаанд.<br>
+<small>Барои таҳлили боздидҳо ва пахши тугмаҳо мо аз Google Analytics ва файлҳои cookie истифода мебарем. <a href="https://policies.google.com/technologies/partner-sites">Маълумоти бештар</a></small></footer>
 </div>
 <div class="dock">
   <a class="btn" href="#price">Оғози омӯзиш аз 199 сомонӣ</a>
